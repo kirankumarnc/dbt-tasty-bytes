@@ -55,8 +55,6 @@ Analytics-Ready Data
 
 ## Repository Structure
 
-## Repository Structure
-
 ```text
 dbt-tasty-bytes/
 │
