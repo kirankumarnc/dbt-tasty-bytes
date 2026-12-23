@@ -1,3 +1,22 @@
+/*
+    Model Name : stg_orders
+    Layer      : Staging
+    Source     : RAW_POS.ORDER_HEADER
+
+    Description:
+        Extracts order-level transactional data from the
+        raw order header table.
+
+        Applies a date filter to include orders from
+        January 1, 2022 onwards.
+
+    Transformations:
+        1. Select required order-related columns.
+        2. Filter records based on order timestamp.
+
+    Materialization:
+        View (subject to dbt model configuration)
+*/
 SELECT
     order_id,
     truck_id, 
