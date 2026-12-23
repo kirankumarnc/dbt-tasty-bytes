@@ -55,7 +55,7 @@ Analytics-Ready Data
 
 ## Repository Structure
 
-
+```text
 dbt-tasty-bytes/
 │
 ├── README.md
@@ -81,6 +81,7 @@ dbt-tasty-bytes/
 ├── docs/
 │
 └── .gitignore
+```
 
 
 ## Learning Objectives
