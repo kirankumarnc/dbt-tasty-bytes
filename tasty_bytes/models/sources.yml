@@ -1,18 +1,33 @@
 version: 2
+# Define raw source tables available in the snowflake database. These are the tables that dbt will use to build models.
 
 sources:
+  # POS source tables
   - name: tasty_bytes
+    description: >
+      This source contains the raw data from the POS system. It includes tables for order headers, order details, menu items, trucks, and locations.
+
     database: TASTY_BYTES_SAMPLE_DATA
     schema: RAW_POS
+
     tables:
       - name: order_header
+        description: "Contains order-level transaction details."
       - name: order_detail
+        description: "Contains individual items associated with orders."
       - name: menu
+        description: "Contains menu item information."
       - name: truck
+        description: "Contains information about the food trucks."
       - name: location
-  
+        description: "Contains information about the locations."
+
+  # Customer source tables
   - name: tasty_bytes_customer
+    description: >
+      Raw customer data containing customer loyalty information.
     database: TASTY_BYTES_SAMPLE_DATA
     schema: RAW_CUSTOMER
     tables:
       - name: customer_loyalty
+        description: "Contains customer loyalty program information."
