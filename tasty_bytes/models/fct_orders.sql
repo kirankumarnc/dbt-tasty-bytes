@@ -15,8 +15,9 @@
         5. Join aggregated item information with order data.
 
     Materialization:
-        View (subject to dbt model configuration)
+        created as table (subject to dbt model configuration)
 */
+{{config(materialized = 'table')}}
 WITH orders AS (
     SELECT 
         *
