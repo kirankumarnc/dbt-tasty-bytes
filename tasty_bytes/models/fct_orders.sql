@@ -15,13 +15,20 @@
         5. Join aggregated item information with order data.
 
     Materialization:
-        created as table (subject to dbt model configuration)
+        Incremental table using order_id as the unique key.
+        Uses dbt-snowflake's default MERGE strategy.
 */
-{{config(materialized = 'table')}}
+{{config(
+    materialized = 'incremental',
+    unique_key = 'order_id'
+)}}
 WITH orders AS (
     SELECT 
         *
     FROM {{ ref('stg_orders') }}
+    {% if is_incremental() %}
+    WHERE order_ts > (SELECT max(order_ts) FROM {{ this }})
+    {% endif%}
 ),
 
 items AS (
