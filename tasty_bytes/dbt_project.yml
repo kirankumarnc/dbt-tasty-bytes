@@ -31,8 +31,13 @@ clean-targets:         # directories to be removed by `dbt clean`
 # files using the `{{ config(...) }}` macro.
 models:
   tasty_bytes:
-    # Config indicated by + and applies to all files under models/example/
-    +materialized: view
-
+    # Config for all models in your project will go here
+    # This config will be applied to all models within the example/ directory
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: ephemeral
+    marts:
+      +materialized: table
 flags:
   manage_state: false

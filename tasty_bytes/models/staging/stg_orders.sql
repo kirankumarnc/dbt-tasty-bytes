@@ -4,8 +4,7 @@
     Source     : RAW_POS.ORDER_HEADER
 
     Description:
-        Extracts order-level transactional data from the
-        raw order header table.
+        Extracts order-level transactional data from the raw order header table.
 
         Applies a date filter to include orders from
         January 1, 2022 onwards.
